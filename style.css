@@ -1,0 +1,1249 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    background:
+        radial-gradient(circle at center, #111 0%, #050505 55%, #000 100%);
+
+    color: #fff;
+
+    font-family: Consolas, monospace;
+}
+
+
+/* =========================
+   GAME
+========================= */
+
+#game {
+    width: 100vw;
+    height: 100vh;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   GENERAL STAGES
+========================= */
+
+.stage {
+    position: absolute;
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    text-align: center;
+}
+
+.stage.active {
+    display: flex;
+}
+
+
+/* =========================
+   THE QUEEN'S CHALLENGE
+========================= */
+
+#stage0 h1 {
+    font-size: 46px;
+
+    margin: 0 0 18px;
+
+    letter-spacing: 2px;
+
+    font-weight: 700;
+}
+
+.instruction {
+    font-size: 19px;
+
+    font-weight: 700;
+
+    margin: 0 0 25px;
+
+    opacity: 0.9;
+}
+
+
+/* =========================
+   PASSWORD
+========================= */
+
+#passwordInput {
+    width: 320px;
+
+    padding: 14px 18px;
+
+    background: rgba(15, 15, 15, 0.9);
+
+    color: white;
+
+    border: 1px solid #555;
+
+    border-radius: 6px;
+
+    font-family: Consolas, monospace;
+
+    font-size: 18px;
+
+    text-align: center;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s,
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+#passwordInput:focus {
+    border-color: #aaa;
+
+    background: #151515;
+
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================
+   ENTER BUTTON
+========================= */
+
+#passwordButton {
+    margin-top: 15px;
+
+    padding: 11px 30px;
+
+    background: #111;
+
+    color: white;
+
+    border: 1px solid #555;
+
+    border-radius: 5px;
+
+    font-family: Consolas, monospace;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.1s;
+}
+
+#passwordButton:hover {
+    background: #1c1c1c;
+
+    border-color: #888;
+}
+
+#passwordButton:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================
+   PASSWORD MESSAGE
+========================= */
+
+#passwordMessage {
+    min-height: 25px;
+
+    margin: 20px 0 8px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+/* =========================
+   QUEEN'S RANDOM MESSAGE
+========================= */
+
+#queenMessage {
+    min-height: 25px;
+
+    margin: 4px 0 0;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    opacity: 0.65;
+
+    letter-spacing: 0.3px;
+
+    transition: opacity 0.3s;
+}
+
+
+/* =========================
+   STAGE 1
+========================= */
+
+#questionNumber {
+    position: absolute;
+
+    top: 30px;
+    left: 40px;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+#questionContainer {
+    width: 700px;
+
+    max-width: 90vw;
+}
+
+#questionText {
+    font-size: 30px;
+
+    margin-bottom: 40px;
+
+    font-weight: 700;
+}
+
+#answers {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 15px;
+
+    width: 100%;
+}
+
+.answerButton {
+    min-height: 70px;
+
+    min-width: 0;
+
+    width: 100%;
+
+    padding: 15px;
+
+    background: #111;
+
+    color: white;
+
+    border: 1px solid #555;
+
+    border-radius: 6px;
+
+    font-family: Consolas, monospace;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.1s;
+
+    overflow: hidden;
+}
+
+.answerButton:hover {
+    background: #222;
+
+    border-color: #888;
+}
+
+.answerButton:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   FAILED SCREEN
+========================= */
+
+#failedScreen h1 {
+    font-size: 60px;
+
+    letter-spacing: 5px;
+
+    font-weight: 700;
+}
+
+#failedScreen p {
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+
+
+.hugeAnswer {
+    font-size: 70px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.hugeInfinity {
+    font-size: 65px;
+    line-height: 1;
+}
+/* =========================
+   STAGE 2
+========================= */
+
+#stage2Number {
+    position: absolute;
+
+    top: 20px;
+    left: 25px;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+}
+
+
+#stage2Part1 {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+#stage2Part1 h1 {
+    font-size: 42px;
+
+    margin: 0 0 20px;
+
+    letter-spacing: 2px;
+}
+
+
+#stage2Instruction {
+    font-size: 20px;
+
+    font-weight: 700;
+
+    margin: 0 0 30px;
+}
+
+
+#stage2ClickButton {
+    width: 360px;
+
+    height: 110px;
+
+    background: #111;
+
+    color: white;
+
+    border: 1px solid #666;
+
+    border-radius: 7px;
+
+    font-family: Consolas, monospace;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s,
+        border-color 0.15s,
+        transform 0.08s;
+}
+
+
+#stage2ClickButton:hover {
+    background: #1c1c1c;
+
+    border-color: #999;
+}
+
+
+#stage2ClickButton:active {
+    transform: scale(0.96);
+
+    background: #222;
+}
+
+
+
+
+#stage2Timer {
+    margin: 0;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    opacity: 0.8;
+}
+#stage2ClickButton {
+    animation: urgencyPulse 0.7s ease-in-out infinite;
+}
+
+@keyframes urgencyPulse {
+    0%, 100% {
+        background: #111;
+        border-color: #666;
+        box-shadow: 0 0 0 rgba(255, 0, 0, 0);
+    }
+
+    50% {
+        background: #300;
+        border-color: #f00;
+        box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+    }
+}
+/* Prevent selecting and copying game text */
+body {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Keep text inputs usable lol get rekt*/
+input,
+textarea {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* ============================================================
+   STAGE 3
+============================================================ */
+
+#stage3Number {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+#stage3Content {
+    width: min(700px, 90%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#stage3Content h1 {
+    font-size: 42px;
+    margin: 0 0 25px;
+    letter-spacing: 2px;
+}
+
+#coordinates {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+#coordinates p {
+    margin: 14px 0 4px;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+#coordinates div {
+    font-family: Consolas, monospace;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+#stage3Input {
+    width: 300px;
+    height: 50px;
+    box-sizing: border-box;
+    background: #111;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 22px;
+    text-align: center;
+    outline: none;
+}
+
+#stage3Input:focus {
+    border-color: #aaa;
+}
+
+#stage3Button {
+    margin-top: 12px;
+    width: 140px;
+    height: 45px;
+    background: #111;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#stage3Button:hover {
+    background: #1c1c1c;
+    border-color: #999;
+}
+
+#stage3Message {
+    min-height: 24px;
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   STAGE 4
+============================================================ */
+#stage4 {
+    overflow: hidden;
+}
+
+#stage4Number {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.morseMessage {
+    position: absolute;
+    white-space: nowrap;
+    font-family: Consolas, monospace;
+    font-size: 24px;
+    font-weight: 700;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: morseAcross 8s linear forwards;
+}
+
+#stage4After {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+@keyframes morseAcross {
+    from {
+        left: 100%;
+    }
+    to {
+        left: -200%;
+    }
+}
+#stage4After input {
+    display: block;
+    width: 300px;
+    height: 50px;
+    margin: 25px auto 12px;
+    box-sizing: border-box;
+    background: #111;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 22px;
+    text-align: center;
+}
+
+#stage4After button {
+    width: 140px;
+    height: 45px;
+    background: #111;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#stage4After button:hover {
+    background: #1c1c1c;
+    border-color: #999;
+}
+
+#stage4Feedback {
+    min-height: 24px;
+    font-weight: 700;
+}
+
+#stage5 {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    background: #050505;
+}
+
+#stage5.active {
+    display: flex;
+}
+
+#stage5Image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(90vw, 700px);
+    max-height: 72vh;
+    object-fit: contain;
+}
+
+#stage5AnswerArea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+#stage5Input {
+    width: min(500px, 85vw);
+    height: 58px;
+    padding: 12px 18px;
+    background: rgba(10, 10, 10, 0.95);
+    color: white;
+    border: 1px solid #777;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-size: 20px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#stage5Input:focus {
+    border-color: #ddd;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.12);
+}
+
+#stage5Button {
+    width: 160px;
+    height: 48px;
+    background: #111;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#stage5Button:hover {
+    background: #252525;
+    border-color: #bbb;
+}
+/* =========================
+   STAGE 6
+========================= */
+
+#stage6 {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    overflow: hidden;
+}
+#stage6AnswerArea {
+    position: absolute;
+    top: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+#stage6Input {
+    width: min(500px, 85vw);
+    height: 58px;
+    padding: 12px 18px;
+
+    background: #111;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 5px;
+
+    font-family: Consolas, monospace;
+    font-size: 20px;
+    text-align: center;
+}
+
+#stage6Button {
+    width: 160px;
+    height: 48px;
+
+    background: #111;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 5px;
+
+    font-family: Consolas, monospace;
+    cursor: pointer;
+}
+
+#stage6Image {
+    position: absolute;
+    top: 27%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(90vw, 900px);
+    max-height: 55vh;
+    object-fit: contain;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+#stage6Message {
+    color: white;
+    min-height: 24px;
+}
+
+#stage6ClueButton {
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    z-index: 3;
+
+    padding: 12px 16px;
+
+    background: #111;
+    color: #777;
+    border: 1px solid #555;
+    border-radius: 4px;
+
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#stage6ClueButton:hover {
+    color: #bbb;
+    border-color: #999;
+}
+#stage0.active {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* =========================
+   STAGE 7
+========================= */
+
+#stage7 {
+    background: #000;
+    overflow: hidden;
+}
+
+#stage7Dialogue {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(54px, 8vw, 110px);
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    text-transform: uppercase;
+
+    color: #f2f2f2;
+}
+
+#stage7AnswerArea {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 90%;
+}
+
+#stage7AnswerArea h1 {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+#stage7Input {
+    width: min(500px, 85vw);
+    height: 58px;
+    padding: 12px 18px;
+    background: #111;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-size: 20px;
+    text-align: center;
+}
+
+#stage7Button {
+    width: 160px;
+    height: 48px;
+    background: #111;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    cursor: pointer;
+}
+
+#stage7Feedback {
+    min-height: 24px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#stage7ReplayButton {
+    display: none;
+    position: absolute;
+    bottom: 20px;
+    left: 25px;
+    padding: 8px 11px;
+    background: #111;
+    color: #777;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#stage7ReplayButton:hover {
+    color: #bbb;
+    border-color: #999;
+}
+
+#stage7ReplayButton:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* =========================
+   STAGE 8 - SIX STATUES
+========================= */
+
+#stage8 {
+    background: #000;
+    padding: 25px;
+    overflow-y: auto;
+    justify-content: center;
+}
+
+#stage8Title {
+    color: #f2f2f2;
+    font-family: Consolas, monospace;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: 5px;
+    margin: 0 0 8px;
+}
+
+#stage8Instruction {
+    color: #999;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    margin: 0 0 22px;
+}
+
+#stage8Grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: min(900px, 95vw);
+}
+
+.statueCard {
+    background: #090909;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s;
+}
+
+.statueCard:hover {
+    border-color: #888;
+}
+
+.statueFace {
+    color: #eee;
+    font-family: Consolas, monospace;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+.statuePlaque {
+    width: 100%;
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: #111;
+    border: 1px solid #555;
+    color: #ddd;
+    font-family: Consolas, monospace;
+    font-size: clamp(12px, 1.4vw, 16px);
+    line-height: 1.4;
+    text-align: center;
+}
+
+.statueAnswer {
+    width: 75%;
+    min-height: 42px;
+    background: #080808;
+    color: #ddd;
+    border: 1px solid #666;
+    font-family: Consolas, monospace;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.statueAnswer:hover {
+    background: #222;
+    border-color: #bbb;
+    color: white;
+}
+
+#stage8Submit {
+    margin-top: 22px;
+    padding: 13px 38px;
+    background: #080808;
+    color: white;
+    border: 1px solid #777;
+    font-family: Consolas, monospace;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#stage8Submit:hover {
+    background: #222;
+    border-color: white;
+}
+
+#stage8Feedback {
+    min-height: 24px;
+    color: #ccc;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    margin: 12px 0 0;
+}
+
+@media (max-width: 600px) {
+    #stage8Grid {
+        gap: 8px;
+    }
+
+    .statueCard {
+        padding: 7px;
+        gap: 7px;
+    }
+
+    .statuePlaque {
+        min-height: 105px;
+        padding: 6px;
+    }
+
+    .statueAnswer {
+        width: 95%;
+        font-size: 11px;
+    }
+}
+/* STAGE 9 */
+
+#stage9 {
+    background: #000;
+    color: #fff;
+    font-family: Consolas, monospace;
+}
+
+#stage9Number,
+#stage9Title {
+    display: none;
+}
+
+#stage9Content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 20px;
+}
+
+#stage9QuestionNumber {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    color: #777;
+    font-size: 14px;
+}
+
+#stage9Riddle {
+    margin: 0;
+    max-width: 90%;
+    color: #fff;
+    font-family: Consolas, monospace;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 500;
+    text-align: center;
+}
+
+#stage9LetterBoxes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.stage9Letter {
+    width: 48px;
+    height: 55px;
+    padding: 0;
+    background: #050505;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 2px;
+    font-family: Consolas, monospace;
+    font-size: 25px;
+    text-align: center;
+    outline: none;
+}
+
+.stage9Letter:focus {
+    border-color: white;
+}
+
+#stage9Button {
+    width: 150px;
+    height: 45px;
+    background: #050505;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 2px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#stage9Button:hover {
+    background: #202020;
+    border-color: white;
+}
+
+#stage9Feedback {
+    min-height: 20px;
+    margin: 0;
+    color: #999;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+@media (max-width: 500px) {
+    .stage9Letter {
+        width: 38px;
+        height: 48px;
+        font-size: 21px;
+    }
+
+    #stage9LetterBoxes {
+        gap: 5px;
+    }
+}
+/* =========================
+   STAGE 10 + THE FAKE ONE
+========================= */
+
+#stage10, #fakeStage0, #winScreen {
+    background: #000;
+    gap: 14px;
+}
+
+#stage10Number {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#stage10Example {
+    color: #777;
+}
+
+#stage10Code, #finalCode {
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 700;
+    white-space: pre-wrap;
+    min-height: 34px;
+}
+
+#stage10 input, #fakeStage0 input {
+    width: 320px;
+    padding: 14px 18px;
+    background: #111;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 18px;
+    text-align: center;
+}
+
+#stage10 button, #fakeStage0 button {
+    padding: 11px 30px;
+    background: #111;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* has to match the real title or they'll notice */
+#fakeStage0 h1 {
+    font-size: 46px;
+    margin: 0 0 4px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   WIN SCREEN + END CREDITS
+========================= */
+
+#winScreen,
+#creditsScreen {
+    background: #000;
+}
+
+.creditSlide {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.creditSlide.active {
+    display: flex;
+}
+
+.creditSlide h1 {
+    font-size: 46px;
+    margin: 0 0 18px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.creditRole {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    opacity: 0.9;
+}
+
+#creditImage {
+    max-width: min(80vw, 420px);
+    max-height: 45vh;
+    margin-top: 10px;
+    object-fit: contain;
+}
+
+#creditSlide4 p {
+    font-size: 22px;
+    font-weight: 700;
+    max-width: 600px;
+    line-height: 1.5;
+}
+
+#creditSlideQuote .quoteText {
+    font-size: 22px;
+    font-weight: 700;
+    max-width: 700px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+#creditSlideQuote .quoteSource {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 22px;
+    opacity: 0.7;
+}

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Queen's Challenge</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="game">
+
+        <!-- =========================
+             THE QUEEN'S CHALLENGE
+        ========================== -->
+
+        <section id="stage0" class="stage active">
+
+            <h1>The Queen's Challenge</h1>
+
+            <p class="instruction">
+                Enter the password.
+            </p>
+
+            <input
+                type="text"
+                id="passwordInput"
+                autocomplete="off"
+                placeholder="Password"
+            >
+
+            <button id="passwordButton">
+                ENTER
+            </button>
+
+            <p id="passwordMessage"></p>
+
+            <p id="queenMessage"></p>
+
+        </section>
+
+
+        <!-- =========================
+             STAGE 1
+        ========================== -->
+
+        <section id="stage1" class="stage">
+
+            <div id="questionNumber">Question 1</div>
+
+            <div id="questionContainer">
+
+                <h2 id="questionText"></h2>
+
+                <div id="answers"></div>
+
+            </div>
+
+            <p id="questionMessage"></p>
+
+        </section>
+<!-- =========================
+     STAGE 2
+========================== -->
+
+<section id="stage2" class="stage">
+
+    <div id="stage2Number">Stage 2</div>
+
+    <div id="stage2Part1">
+
+        <h1>...</h1>
+
+        <button id="stage2ClickButton">
+            CLICK AS FAST AS YOU CAN!!!
+        </button>
+
+        <p id="stage2Timer">10</p>
+
+    </div>
+
+</section>
+<!-- =========================
+     STAGE 3
+========================== -->
+
+<section id="stage3" class="stage">
+
+    <div id="stage3Number">Stage 3</div>
+
+    <div id="stage3Content">
+
+        <h1>What did you have for lunch?</h1>
+
+        <div id="What did you have for lunch?">
+
+<div>.---- ----. .-.-.- ----- ....- ----- ..--- / ....- --... .-.-.- ....- ----. --... ----.</div>
+
+<div>-....- ..--- ...-- .-.-.- ..... .---- ...-- ...-- / .---- ....- .-.-.- ----. ...-- ...-- -----</div>
+
+<div>..--- .-.-.- .---- .---- ..--- ---.. / .---- ...-- .-.-.- ..... .---- ..--- --...</div>
+
+<div>-.... ----. .-.-.- ..--- ....- ----- .---- / ....- .---- .-.-.- ..--- ----. ----. .....</div>
+
+<div>-.... .-.-.- .---- ...-- .---- ----. / ....- ----. .-.-.- -.... .---- .---- -....</div>
+
+<div>..--- ....- .-.-.- ----. ...-- ---.. ....- / -.... ----- .-.-.- .---- -.... ----. ----.</div>
+
+        </div>
+
+        <input
+            type="text"
+            id="stage3Input"
+            autocomplete="off"
+            spellcheck="false"
+        >
+
+        <button id="stage3Button">
+            ENTER
+        </button>
+
+        <p id="stage3Message"></p>
+
+    </div>
+
+    
+    
+ 
+
+
+</section>
+
+   <!-- STAGE 4 -->
+<section id="stage4" class="stage">
+    <div id="stage4Number">Stage 4</div>
+
+    <div id="stage4Message" class="morseMessage">
+        -- .- -. / -.-- --- ..- .----. .-. . / ... -- .- .-. - / - .... . / -.-. --- -.. . / .. ... / .- -... ...- --. -.. -.-- . -.--
+    </div>
+
+    <div id="stage4After">
+    <p>the message you've just read will only be shown once</p>
+
+    <input
+        type="text"
+        id="stage4Input"
+        autocomplete="off"
+        spellcheck="false"
+    >
+
+    <button id="stage4Button">ENTER</button>
+
+    <p id="stage4Feedback"></p>
+</div>
+</section>
+
+
+
+<section id="stage5" class="stage">
+    <img src="images/stage5.png" id="stage5Image" alt="">
+
+    <div id="stage5AnswerArea">
+        <input
+            type="text"
+            id="stage5Input"
+            autocomplete="off"
+            spellcheck="false"
+        >
+        <button id="stage5Button">ENTER</button>
+    </div>
+</section>
+<!-- =========================
+     STAGE 6
+========================== -->
+
+<section id="stage6" class="stage">
+
+    <div id="stage6AnswerArea">
+        <input
+            type="text"
+            id="stage6Input"
+            autocomplete="off"
+            spellcheck="false"
+        >
+
+        <button id="stage6Button">ENTER</button>
+
+        <p id="stage6Message"></p>
+    </div>
+
+    <img src="images/Stage6.png" id="stage6Image" alt="">
+
+    <button id="stage6ClueButton" type="button">
+        Click here for clue →
+    </button>
+
+</section>
+        
+<!-- =========================
+     STAGE 7
+========================== -->
+
+<section id="stage7" class="stage">
+
+    <div id="stage7Dialogue"></div>
+
+    <div id="stage7AnswerArea">
+
+        <h1>What did she say?</h1>
+
+        <input
+            type="text"
+            id="stage7Input"
+            autocomplete="off"
+            spellcheck="false"
+        >
+
+        <button id="stage7Button">ENTER</button>
+
+        <p id="stage7Feedback"></p>
+
+    </div>
+
+    <button id="stage7ReplayButton" type="button">
+        Hear audio again
+    </button>
+
+    <audio id="stage7Audio" src="Audio/confusion.wav" preload="auto"></audio>
+
+</section>
+
+<!-- =========================
+     STAGE 8
+========================== -->
+
+<section id="stage8" class="stage">
+
+    <h1 id="stage8Title">THE SIX STATUES</h1>
+
+    <p id="stage8Instruction">
+        Decide which statements are true and which are lies.
+    </p>
+
+    <div id="stage8Grid">
+
+        <div class="statueCard">
+            <div class="statueFace">('o_o")</div>
+            <div class="statuePlaque">
+                Exactly half of us tell the truth.
+            </div>
+            <button class="statueAnswer" data-statue="0">SELECT</button>
+        </div>
+
+        <div class="statueCard">
+            <div class="statueFace">('o_o")</div>
+            <div class="statuePlaque">
+                Only one of us is lying.
+            </div>
+            <button class="statueAnswer" data-statue="1">SELECT</button>
+        </div>
+
+        <div class="statueCard">
+            <div class="statueFace">('o_o")</div>
+            <div class="statuePlaque">
+                Everyone except me is a liar.
+            </div>
+            <button class="statueAnswer" data-statue="2">SELECT</button>
+        </div>
+
+        <div class="statueCard">
+            <div class="statueFace">('o_o")</div>
+            <div class="statuePlaque">
+                More of us tell the truth than lie.
+            </div>
+            <button class="statueAnswer" data-statue="3">SELECT</button>
+        </div>
+
+        <div class="statueCard">
+            <div class="statueFace">('o_o")</div>
+            <div class="statuePlaque">
+                More of us are liars than truth-tellers.
+            </div>
+            <button class="statueAnswer" data-statue="4">SELECT</button>
+        </div>
+
+        <div class="statueCard">
+            <div class="statueFace">('o_o")</div>
+            <div class="statuePlaque">
+                At least two of us are liars.
+            </div>
+            <button class="statueAnswer" data-statue="5">SELECT</button>
+        </div>
+
+    </div>
+
+    <button id="stage8Submit">SUBMIT</button>
+
+    <p id="stage8Feedback"></p>
+
+</section>
+<!-- =========================
+     STAGE 9
+========================== -->
+
+<section id="stage9" class="stage">
+
+    <div id="stage9Number">Stage 9</div>
+
+    <div id="stage9Content">
+
+        <h1 id="stage9Title">WORD PUZZLES</h1>
+
+        <p id="stage9QuestionNumber">Question 1 of 3</p>
+
+        <h2 id="stage9Riddle">
+            Old Man's Crushed Nuts! (7)
+        </h2>
+
+        <div id="stage9LetterBoxes"></div>
+
+        <button id="stage9Button">ENTER</button>
+
+        <p id="stage9Feedback"></p>
+
+    </div>
+
+</section>
+<!-- =========================
+     STAGE 10
+========================== -->
+
+<section id="stage10" class="stage">
+
+    <div id="stage10Number">Stage 10</div>
+
+    <h1>WHAT ARE YOU?</h1>
+
+    <p id="stage10Example">III · 1 = F</p>
+
+    <p id="stage10Code">VI·1 &nbsp; VI·2 &nbsp; IV·6 &nbsp; IV·1 &nbsp; III·2</p>
+
+    <input type="text" id="stage10Input" autocomplete="off" spellcheck="false">
+
+    <button id="stage10Button">ENTER</button>
+
+    <p id="stage10Feedback"></p>
+
+</section>
+
+<!-- looks like stage 0. it isn't -->
+<section id="fakeStage0" class="stage">
+
+    <h1>The Queen's Challenge<span id="sneakyD">d</span></h1>
+
+    <p class="instruction">
+        Enter the password.
+    </p>
+
+    <input type="text" id="fakeInput" autocomplete="off" placeholder="Password">
+
+    <button id="fakeButton">ENTER</button>
+
+    <p id="fakeMessage"></p>
+
+    <p id="finalCode"></p>
+
+</section>
+
+<section id="winScreen" class="stage">
+
+    <h1>CHECKMATE</h1>
+
+    <p>Fine. You win. Don't let it go to your head.</p>
+
+</section>
+<!-- =========================
+     END CREDITS :)
+========================== -->
+
+<section id="creditsScreen" class="stage">
+
+    <div id="creditSlide1" class="creditSlide">
+        <p class="creditRole">Game by</p>
+        <h1>Michael Avetisian</h1>
+    </div>
+
+    <div id="creditSlide2" class="creditSlide">
+        <p class="creditRole">Alpha Tester</p>
+        <h1>Ara Simonyan</h1>
+    </div>
+
+    <div id="creditSlide3" class="creditSlide">
+        <p class="creditRole">Music by</p>
+        <h1>Michael Bross</h1>
+        <img src="images/0010422103_10.jpg" id="creditImage" alt="">
+    </div>
+ <div id="creditSlideQuote" class="creditSlide">
+        <p class="quoteText">"Fierce is the spirit of her waters, she creates us - binds us - flows in us. The fool who dare enslaves her, beware she wash his life away."</p>
+        <p class="quoteSource">- Native Grubb Proverb</p>
+    </div>
+    <div id="creditSlide4" class="creditSlide">
+        <p>Take a screenshot of this (as proof) and email it back to the creator of the game. GG ('o_o")</p>
+    </div>
+
+</section>
+<!-- =========================
+             FAILURE SCREEN
+        ========================== -->
+
+        <section id="failedScreen" class="stage">
+
+            <h1>FAILED</h1>
+
+            <p>You made a mistake.</p>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
